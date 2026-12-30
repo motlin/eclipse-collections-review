@@ -358,6 +358,14 @@ public class OrderedMapAdapterNoIteratorTest implements MutableOrderedMapNoItera
 
         @Override
         @Test
+        public void Collection_retainAll()
+        {
+            // TODO: Optimize values().retainAll() to avoid delegating to iterator().
+            assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).retainAll(Lists.mutable.with(1, 2)));
+        }
+
+        @Override
+        @Test
         public void Collection_remove_removeAll()
         {
             // TODO: Optimize values().remove() and values().removeAll() to avoid delegating to iterator().

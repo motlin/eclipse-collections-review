@@ -10,11 +10,6 @@
 
 package org.eclipse.collections.test.map;
 
-import org.eclipse.collections.api.factory.Lists;
-import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
 public interface NoIteratorOrderedMapValuesCollectionTestCase extends MapValuesCollectionTestCase
 {
     @Override
@@ -27,13 +22,5 @@ public interface NoIteratorOrderedMapValuesCollectionTestCase extends MapValuesC
     default OrderingType getOrderingType()
     {
         return OrderingType.INSERTION_ORDER;
-    }
-
-    @Override
-    @Test
-    default void Collection_retainAll()
-    {
-        // TODO: Optimize values().retainAll() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).retainAll(Lists.mutable.with(1, 2)));
     }
 }

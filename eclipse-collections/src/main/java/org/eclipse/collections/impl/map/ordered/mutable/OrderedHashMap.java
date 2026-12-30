@@ -1072,6 +1072,13 @@ public class OrderedHashMap<K, V>
         }
 
         @Override
+        public boolean retainAll(Collection<?> collection)
+        {
+            Objects.requireNonNull(collection);
+            return OrderedHashMap.this.removeIf((key, value) -> !collection.contains(value));
+        }
+
+        @Override
         public Object[] toArray()
         {
             return OrderedHashMap.this.toArray();
