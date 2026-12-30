@@ -153,6 +153,14 @@ public class OrderedMapAdapterNoIteratorTest implements MutableOrderedMapNoItera
         assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).getFirst());
     }
 
+    @Override
+    @Test
+    public void RichIterable_getOnly()
+    {
+        // TODO: Optimize getOnly() to avoid delegating to iterator().
+        assertThrows(AssertionError.class, () -> this.newWith(3).getOnly());
+    }
+
     public static class OrderedMapAdapterNoIterator<K, V> extends OrderedMapAdapter<K, V>
     {
         public OrderedMapAdapterNoIterator(Map<K, V> delegate)
