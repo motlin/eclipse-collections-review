@@ -20,10 +20,8 @@ import org.eclipse.collections.impl.map.ordered.mutable.OrderedHashMap;
 import org.eclipse.collections.test.map.MapKeySetTestCase;
 import org.eclipse.collections.test.map.NoIteratorOrderedMapValuesCollectionTestCase;
 import org.junit.jupiter.api.Nested;
-import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.fail;
 
 public class OrderedHashMapNoIteratorTest implements MutableOrderedMapNoIteratorTestCase
@@ -57,14 +55,6 @@ public class OrderedHashMapNoIteratorTest implements MutableOrderedMapNoIterator
             assertNull(result.put((K) elements[i], (V) elements[i + 1]));
         }
         return result;
-    }
-
-    @Override
-    @Test
-    public void RichIterable_iterationOrder()
-    {
-        // TODO: Optimize detect() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).detect(each -> false));
     }
 
     public static class OrderedHashMapNoIterator<K, V> extends OrderedHashMap<K, V>
