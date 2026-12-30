@@ -15,8 +15,14 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-public interface NoIteratorOrderedMapValuesCollectionTestCase extends NoIteratorMapValuesCollectionTestCase
+public interface NoIteratorOrderedMapValuesCollectionTestCase extends MapValuesCollectionTestCase
 {
+    @Override
+    default boolean allowsIterator()
+    {
+        return false;
+    }
+
     @Override
     default OrderingType getOrderingType()
     {

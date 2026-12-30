@@ -98,12 +98,4 @@ public interface MutableOrderedMapNoIteratorTestCase extends MutableOrderedMapTe
         assertEquals(1, map.updateValue(2, () -> 0, value -> value + 1));
         assertEquals(this.newWithKeysValues(1, 11, 2, 1), map);
     }
-
-    @Override
-    @Test
-    default void Map_values_remove()
-    {
-        // TODO: Optimize values().remove() to avoid delegating to iterator().
-        assertThrows(AssertionError.class, () -> this.newWith(3, 2, 1).values().remove(2));
-    }
 }
